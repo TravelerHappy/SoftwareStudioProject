@@ -1,0 +1,18 @@
+.page {
+  flex: 1;
+  background: #fde8d7; /* light skin tone */
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+}
+
+.email {
+  font-size: 0.9rem;
+  color: #5c4033;
+}
