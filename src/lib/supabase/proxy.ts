@@ -3,9 +3,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseEnv } from "./env";
 
 /** Pages that need a logged-in user. Add new protected sections here. */
-const PROTECTED_PREFIXES = ["/profile"];
+const PROTECTED_PREFIXES = ["/profile", "/reset-password"];
 /** Pages a logged-in user should not see again. */
-const GUEST_ONLY_PREFIXES = ["/login", "/signup"];
+const GUEST_ONLY_PREFIXES = ["/login", "/signup", "/forgot-password"];
 
 const matches = (path: string, prefixes: string[]) =>
   prefixes.some((p) => path === p || path.startsWith(`${p}/`));

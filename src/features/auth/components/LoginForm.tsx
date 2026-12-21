@@ -35,6 +35,9 @@ export function LoginForm({ notice }: { notice?: string }) {
           autoComplete="current-password"
         />
       </label>
+      <p className={styles.forgot}>
+        <Link href="/forgot-password">ลืมรหัสผ่าน?</Link>
+      </p>
       {state.error && <p className={styles.error} role="alert">{state.error}</p>}
       <button className={styles.button} type="submit" disabled={pending}>
         {pending ? "กำลังเข้าสู่ระบบ..." : "เข้าสู่ระบบ"}

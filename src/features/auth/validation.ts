@@ -15,6 +15,10 @@ export function isAllowedEmail(email: string): boolean {
 
 export function validateSignup(email: string, password: string, confirm: string): string | null {
   if (!isAllowedEmail(email)) return `ใช้ได้เฉพาะอีเมล @${ALLOWED_EMAIL_DOMAIN} เท่านั้น`;
+  return validateNewPassword(password, confirm);
+}
+
+export function validateNewPassword(password: string, confirm: string): string | null {
   if (password.length < MIN_PASSWORD_LENGTH)
     return `รหัสผ่านต้องมีอย่างน้อย ${MIN_PASSWORD_LENGTH} ตัวอักษร`;
   if (password !== confirm) return "รหัสผ่านทั้งสองช่องไม่ตรงกัน";

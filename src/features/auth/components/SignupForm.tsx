@@ -15,7 +15,7 @@ export function SignupForm() {
       <div>
         <p className={styles.success} role="status">{state.message}</p>
         <p className={styles.switch}>
-          ยืนยันแล้ว? <Link href="/login">เข้าสู่ระบบ</Link>
+          <Link href="/login">เข้าสู่ระบบ</Link>
         </p>
       </div>
     );

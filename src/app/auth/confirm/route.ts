@@ -23,7 +23,11 @@ export async function GET(request: NextRequest) {
   } else if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) return NextResponse.redirect(new URL(next, origin));
-    // Opened in another browser: the email is confirmed, but there is no session here.
+    // Link opened in another browser than the one that requested it.
+    if (type === "recovery") {
+      return NextResponse.redirect(new URL("/forgot-password?expired=1", origin));
+    }
+    // Signup: the email is confirmed, but there is no session in this browser.
     return NextResponse.redirect(new URL("/login?confirmed=1", origin));
   }
 
